@@ -43,6 +43,10 @@
     {
       "source": "/graphic-design",
       "destination": "/graphic-design.html"
+    },
+    {
+      "source": "/rental-management",
+      "destination": "/rental-management.html"
     }
   ],
   "headers": [
