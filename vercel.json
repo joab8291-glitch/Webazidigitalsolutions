@@ -182,6 +182,17 @@
   ],
   "redirects": [
     {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "webazi.co.ke"
+        }
+      ],
+      "destination": "https://www.webazi.co.ke/$1",
+      "permanent": true
+    },
+    {
       "source": "/webazi-admin.html",
       "destination": "/admin",
       "permanent": true
