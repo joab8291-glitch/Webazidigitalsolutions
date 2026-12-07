@@ -47,6 +47,10 @@
     {
       "source": "/rental-management",
       "destination": "/rental-management.html"
+    },
+    {
+      "source": "/pricing",
+      "destination": "/pricing.html"
     }
   ],
   "headers": [
