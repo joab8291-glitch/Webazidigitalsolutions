@@ -688,9 +688,9 @@ button,input,select,textarea{max-width:100%}
     </ul>
     <div class="nav-right">
       <button class="theme-btn" type="button" aria-label="Toggle colour theme" onclick="toggleTheme()" id="themeBtn"><i class="fas fa-moon"></i></button>
-      <div class="hamburger" id="hamburger" role="button" tabindex="0" aria-label="Open navigation menu" aria-controls="drawer" aria-expanded="false" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleDrawer();}" onclick="toggleDrawer()">
+      <button class="hamburger" id="hamburger" type="button" aria-label="Open navigation menu" aria-controls="drawer" aria-expanded="false" onclick="toggleDrawer()">
         <span></span><span></span><span></span>
-      </div>
+      </button>
     </div>
   </div>
 </nav>
@@ -1494,17 +1494,25 @@ function navGo(id){showPage(id);closeDrawer();}
 
 // ── DRAWER ──
 function toggleDrawer(){
-  document.getElementById('drawer').classList.toggle('open');
-  document.getElementById('drawerOverlay').classList.toggle('open');
-  document.getElementById('hamburger').classList.toggle('open');
-  document.getElementById('hamburger').setAttribute('aria-expanded',String(document.getElementById('drawer').classList.contains('open')));
+  const drawer=document.getElementById('drawer'),button=document.getElementById('hamburger');
+  const open=!drawer.classList.contains('open');
+  drawer.classList.toggle('open',open);
+  document.getElementById('drawerOverlay').classList.toggle('open',open);
+  button.classList.toggle('open',open);
+  button.setAttribute('aria-expanded',String(open));
+  button.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');
+  document.body.classList.toggle('drawer-open',open);
 }
 function closeDrawer(){
   document.getElementById('drawer').classList.remove('open');
   document.getElementById('drawerOverlay').classList.remove('open');
-  document.getElementById('hamburger').classList.remove('open');
-  document.getElementById('hamburger').setAttribute('aria-expanded','false');
+  const button=document.getElementById('hamburger');
+  button.classList.remove('open');
+  button.setAttribute('aria-expanded','false');
+  button.setAttribute('aria-label','Open navigation menu');
+  document.body.classList.remove('drawer-open');
 }
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&document.getElementById('drawer').classList.contains('open'))closeDrawer();});
 
 // ── THEME ──
 function toggleTheme(){
