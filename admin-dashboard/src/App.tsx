@@ -67,9 +67,8 @@ function PublicRequestForm() {
  const bookingParams = new URLSearchParams(window.location.search);
  const requestedService = (bookingParams.get('service') || '').trim().slice(0, 100);
  const availableServices = requestedService && !requestServices.includes(requestedService) ? [...requestServices, requestedService] : requestServices;
- const [name,setName]=useState((bookingParams.get('name') || '').slice(0, 100)); const [phone,setPhone]=useState((bookingParams.get('phone') || '').slice(0, 30)); const [email,setEmail]=useState((bookingParams.get('email') || '').slice(0, 254));
+ const [name,setName]=useState((bookingParams.get('name') || '').slice(0, 100)); const [phone,setPhone]=useState((bookingParams.get('phone') || '').slice(0, 30)); const [email,setEmail]=useState('');
  const [service,setService]=useState(requestedService || 'Web Design'); const [message,setMessage]=useState((bookingParams.get('message') || '').slice(0, 3000));
- useEffect(()=>{document.title='Request a Project | Webazi Digital Solutions';const description=document.querySelector('meta[name="description"]');if(description)description.setAttribute('content','Tell Webazi about your website, SEO, e-commerce or custom software project. No customer account required.');},[]);
  const [busy,setBusy]=useState(false); const [sent,setSent]=useState(false); const [error,setError]=useState('');
  async function submit(e:FormEvent){e.preventDefault();if(!supabase){setError('The request form is temporarily unavailable. Please call Webazi directly.');return;}setBusy(true);setError('');
  try {
@@ -79,26 +78,19 @@ function PublicRequestForm() {
  } catch(err) { console.error('Webazi customer request submission failed:',err);setError('A connection problem stopped your request from sending. Please try again, or call Webazi directly.'); }
  finally {setBusy(false);}
  }
- return <div className="request-screen"><div className="request-layout">
- <section className="request-intro" aria-labelledby="request-intro-title">
-  <a className="request-brand" href="/" aria-label="Webazi Digital Solutions home"><img className="brand-logo request-logo" src="/icon-192.png" alt=""/><span>WEBAZI</span></a>
-  <span className="request-kicker">LET'S BUILD SOMETHING GREAT</span>
-  <h2 id="request-intro-title">Your next business milestone starts with a conversation.</h2>
-  <p>Tell us what you want to achieve. Our team will review your request and contact you directly using the number you provide.</p>
-  <ul className="request-benefits"><li><ShieldCheck size={18}/> No customer account or sign-in</li><li><MessageCircle size={18}/> Direct follow-up from our team</li><li><Activity size={18}/> Website, SEO, e-commerce and custom systems</li></ul>
-  <a className="request-direct-call" href="tel:+254729914983">Prefer to talk? Call +254 729 914 983</a>
- </section>
- <form className="request-card" onSubmit={submit}>
- <div className="request-form-heading"><span className="eyebrow">PROJECT ENQUIRY</span><h1>Tell us about your project</h1><p>Complete the details below. We’ll take it from there.</p></div>
- {sent ? <div className="request-success"><ShieldCheck size={32}/><h2>Request received</h2><p>Thank you. Our team will contact you using the number you provided.</p><a href="/">Back to website</a></div> : <>
- <label htmlFor="request-name">Your name<input id="request-name" autoComplete="name" value={name} onChange={e=>setName(e.target.value)} required maxLength={100}/></label>
- <label htmlFor="request-phone">Contact number<input id="request-phone" type="tel" autoComplete="tel" value={phone} onChange={e=>setPhone(e.target.value)} required minLength={7} maxLength={30} placeholder="+254 7xx xxx xxx"/></label>
- <label htmlFor="request-email">Email (optional)<input id="request-email" type="email" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} maxLength={254}/></label>
- <label htmlFor="request-service">Service<select id="request-service" value={service} onChange={e=>setService(e.target.value)}>{availableServices.map(x=><option key={x}>{x}</option>)}</select></label>
- <label htmlFor="request-message">Project details<textarea id="request-message" value={message} onChange={e=>setMessage(e.target.value)} required minLength={5} maxLength={3000} rows={5} placeholder="What are you looking to build or improve?"/></label>
- {error&&<div className="error" role="alert">{error}</div>}<button className="primary full" disabled={busy}>{busy?'Sending…':'Send project request'}</button>
- <div className="secure-note"><ShieldCheck size={15}/> Your request goes directly to the Webazi team.</div></>}
- </form></div></div>;
+ return <div className="request-screen"><form className="request-card" onSubmit={submit}>
+ <img className="brand-logo request-logo" src="/icon-192.png" alt="Webazi Digital Solutions"/>
+ <span className="eyebrow">WEBAZI DIGITAL SOLUTIONS</span><h1>How can we help your business?</h1>
+ <p>Send your request directly to our team. No account or sign-in is needed.</p>
+ {sent ? <div className="request-success"><ShieldCheck size={28}/><h2>Request received</h2><p>We’ll contact you using the number you provided.</p><a href="/">Back to website</a></div> : <>
+ <label>Your name<input value={name} onChange={e=>setName(e.target.value)} required maxLength={100}/></label>
+ <label>Contact number<input type="tel" value={phone} onChange={e=>setPhone(e.target.value)} required minLength={7} maxLength={30} placeholder="+254 7xx xxx xxx"/></label>
+ <label>Email (optional)<input type="email" value={email} onChange={e=>setEmail(e.target.value)} maxLength={254}/></label>
+ <label>Service<select value={service} onChange={e=>setService(e.target.value)}>{availableServices.map(x=><option key={x}>{x}</option>)}</select></label>
+ <label>Your message<textarea value={message} onChange={e=>setMessage(e.target.value)} required minLength={5} maxLength={3000} rows={5}/></label>
+ {error&&<div className="error">{error}</div>}<button className="primary full" disabled={busy}>{busy?'Sending…':'Send request to Webazi'}</button>
+ <div className="secure-note"><ShieldCheck size={15}/> No customer account required</div></>}
+ </form></div>;
 }
 
 export default function App() {
