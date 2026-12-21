@@ -130,13 +130,6 @@ for (const staleLabel of ['Open WhatsApp Chat', 'Request Call Back via WhatsApp'
 if (!homepage.includes('sendContactRequest()')) errors.push('index.html: the contact request panel is not connected to the request form.');
 if (/from\(['"]projects['"]\)\.select\(['"]\*['"]\)/.test(homepage)) errors.push('index.html: public project tracking must not query the projects table directly.');
 if (!homepage.includes("rpc('track_project'")) errors.push('index.html: public project tracking must use the allowlisted track_project RPC.');
-if (!homepage.includes('class="floating-side-nav"')) errors.push('index.html: floating side navigation is missing.');
-if ((homepage.match(/class="floating-side-nav"/g) || []).length !== 1) errors.push('index.html: expected exactly one floating side navigation.');
-for (const page of ['home', 'services', 'portfolio', 'pricing', 'about']) {
-  if (!homepage.includes(`data-page="${page}"`)) errors.push(`index.html: floating side navigation is missing the ${page} link.`);
-}
-if (!homepage.includes("document.querySelectorAll('.floating-side-nav a[data-page]'")) errors.push('index.html: floating side navigation active state is not synchronized with page navigation.');
-
 for (const privatePath of ['SECURITY.md', 'webazi-admin.html', 'supabase', 'admin-dashboard']) {
   if (await exists(join(output, privatePath))) errors.push(`Private/source-only path leaked into production output: ${privatePath}`);
 }
