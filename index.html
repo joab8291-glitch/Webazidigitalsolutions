@@ -713,6 +713,17 @@ button,input,select,textarea{max-width:100%}
   <a href="/request"  class="D-Da"> Get a Quote</a>
 </div>
 
+<!-- FLOATING SIDE NAVIGATION -->
+<aside class="floating-side-nav" aria-label="Quick navigation">
+  <a href="/#page-home" data-page="home" class="is-active" aria-label="Home" title="Home" onclick="showPage('home');return false;"><i class="fas fa-house" aria-hidden="true"></i><span>Home</span></a>
+  <a href="/#page-services" data-page="services" aria-label="Services" title="Services" onclick="showPage('services');return false;"><i class="fas fa-layer-group" aria-hidden="true"></i><span>Services</span></a>
+  <a href="/#page-portfolio" data-page="portfolio" aria-label="Portfolio" title="Portfolio" onclick="showPage('portfolio');return false;"><i class="fas fa-briefcase" aria-hidden="true"></i><span>Portfolio</span></a>
+  <a href="/#page-pricing" data-page="pricing" aria-label="Pricing" title="Pricing" onclick="showPage('pricing');return false;"><i class="fas fa-tags" aria-hidden="true"></i><span>Pricing</span></a>
+  <a href="/#page-about" data-page="about" aria-label="About Webazi" title="About" onclick="showPage('about');return false;"><i class="fas fa-circle-info" aria-hidden="true"></i><span>About</span></a>
+  <a href="/blog/" aria-label="Blog" title="Blog"><i class="fas fa-newspaper" aria-hidden="true"></i><span>Blog</span></a>
+  <a href="/request" class="floating-nav-cta" aria-label="Get a quote" title="Get a quote"><i class="fas fa-paper-plane" aria-hidden="true"></i><span>Get a quote</span></a>
+</aside>
+
 <!-- ═══════════════════════════════════════ PAGES ═══════════════════════════════ -->
 
 <!-- HOME -->
@@ -1488,6 +1499,11 @@ function showPage(id){
   document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
   const na = document.getElementById('n-'+id);
   if(na) na.classList.add('active');
+  document.querySelectorAll('.floating-side-nav a[data-page]').forEach(a=>{
+    const active=a.dataset.page===id;
+    a.classList.toggle('is-active',active);
+    if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+  });
   closeDrawer();
 }
 function navGo(id){showPage(id);closeDrawer();}
