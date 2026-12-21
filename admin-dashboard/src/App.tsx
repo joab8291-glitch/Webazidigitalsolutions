@@ -11,7 +11,7 @@ const sections: { name: Section; icon: typeof LayoutDashboard }[] = [
   { name: 'Tasks', icon: ClipboardList }, { name: 'Invoices', icon: FileText }, { name: 'Services', icon: BriefcaseBusiness }
 ];
 const tables: Record<Exclude<Section, 'Overview'>, { table: string; columns: string[] }> = {
-  'Chat Inbox': { table: 'agency_chat_requests', columns: ['name', 'phone', 'service', 'status', 'created_at'] },
+  'Chat Inbox': { table: 'agency_chat_requests', columns: ['name', 'phone', 'service', 'message', 'status', 'created_at'] },
   Enquiries: { table: 'agency_enquiries', columns: ['name', 'email', 'phone', 'service', 'status'] },
   Clients: { table: 'agency_clients', columns: ['name', 'business_name', 'email', 'phone', 'created_at'] },
   Projects: { table: 'agency_projects', columns: ['name', 'service', 'status', 'budget_kes', 'due_date'] },
@@ -33,6 +33,7 @@ const fields: Record<Exclude<Section, 'Overview'>, Field[]> = {
   Services: [{key:'name',label:'Service name',required:true},{key:'category',label:'Category',required:true},{key:'starting_price_kes',label:'Starting price (KES)',type:'number'},{key:'active',label:'Visibility',type:'select',options:['Active','Inactive']},{key:'description',label:'Description',type:'textarea'}]
 };
 const defaults: Record<string, unknown> = { priority:'Normal', budget_kes:0, total_kes:0, starting_price_kes:0, active:'Active', issue_date:new Date().toISOString().slice(0,10) };
+const requestServices = ['Web Design', 'E-commerce Website', 'SEO Services', 'Digital Marketing', 'Graphic Design', 'M-Pesa Integration', 'Other'];
 
 
 
@@ -64,8 +65,10 @@ function generateInvoicePdf(row: RowData) {
 
 function PublicRequestForm() {
  const bookingParams = new URLSearchParams(window.location.search);
- const [name,setName]=useState(bookingParams.get('name') || ''); const [phone,setPhone]=useState(''); const [email,setEmail]=useState('');
- const [service,setService]=useState(bookingParams.get('service') || 'Web Design'); const [message,setMessage]=useState(bookingParams.get('message') || '');
+ const requestedService = (bookingParams.get('service') || '').trim().slice(0, 100);
+ const availableServices = requestedService && !requestServices.includes(requestedService) ? [...requestServices, requestedService] : requestServices;
+ const [name,setName]=useState((bookingParams.get('name') || '').slice(0, 100)); const [phone,setPhone]=useState((bookingParams.get('phone') || '').slice(0, 30)); const [email,setEmail]=useState('');
+ const [service,setService]=useState(requestedService || 'Web Design'); const [message,setMessage]=useState((bookingParams.get('message') || '').slice(0, 3000));
  const [busy,setBusy]=useState(false); const [sent,setSent]=useState(false); const [error,setError]=useState('');
  async function submit(e:FormEvent){e.preventDefault();if(!supabase){setError('The request form is temporarily unavailable. Please call Webazi directly.');return;}setBusy(true);setError('');
  try {
@@ -83,7 +86,7 @@ function PublicRequestForm() {
  <label>Your name<input value={name} onChange={e=>setName(e.target.value)} required maxLength={100}/></label>
  <label>Contact number<input type="tel" value={phone} onChange={e=>setPhone(e.target.value)} required minLength={7} maxLength={30} placeholder="+254 7xx xxx xxx"/></label>
  <label>Email (optional)<input type="email" value={email} onChange={e=>setEmail(e.target.value)} maxLength={254}/></label>
- <label>Service<select value={service} onChange={e=>setService(e.target.value)}>{['Web Design','E-commerce Website','SEO Services','Digital Marketing','Graphic Design','M-Pesa Integration','Other'].map(x=><option key={x}>{x}</option>)}</select></label>
+ <label>Service<select value={service} onChange={e=>setService(e.target.value)}>{availableServices.map(x=><option key={x}>{x}</option>)}</select></label>
  <label>Your message<textarea value={message} onChange={e=>setMessage(e.target.value)} required minLength={5} maxLength={3000} rows={5}/></label>
  {error&&<div className="error">{error}</div>}<button className="primary full" disabled={busy}>{busy?'Sending…':'Send request to Webazi'}</button>
  <div className="secure-note"><ShieldCheck size={15}/> No customer account required</div></>}
@@ -111,23 +114,45 @@ export default function App() {
     const client = supabase;
     if (!client) return;
     setLoading(true); setError('');
-    const names = ['agency_chat_requests', 'agency_enquiries', 'agency_clients', 'agency_projects', 'agency_tasks', 'agency_invoices'];
-    const results = await Promise.all(names.map(t => client.from(t).select('*', { count: 'exact', head: true })));
-    const next: Record<string, number> = {};
-    results.forEach((r, i) => { next[names[i]] = r.count ?? 0; });
-    const inv = await client.from('agency_invoices').select('total_kes').eq('status', 'Paid');
-    setRevenue((inv.data || []).reduce((sum: number, item: any) => sum + Number(item.total_kes || 0), 0));
-    setCounts(next); setLoading(false);
+    try {
+      const names = ['agency_chat_requests', 'agency_enquiries', 'agency_clients', 'agency_projects', 'agency_tasks', 'agency_invoices'];
+      const results = await Promise.all(names.map(t => client.from(t).select('*', { count: 'exact', head: true })));
+      const failedCount = results.find(result => result.error);
+      if (failedCount?.error) throw failedCount.error;
+
+      const inv = await client.from('agency_invoices').select('total_kes').eq('status', 'Paid');
+      if (inv.error) throw inv.error;
+
+      const next: Record<string, number> = {};
+      results.forEach((result, i) => { next[names[i]] = result.count ?? 0; });
+      setRevenue((inv.data || []).reduce((sum: number, item: any) => sum + Number(item.total_kes || 0), 0));
+      setCounts(next);
+    } catch (err) {
+      console.error('Webazi overview could not be loaded:', err);
+      setCounts({});
+      setRevenue(0);
+      setError('The dashboard summary could not be loaded. Check the database connection and try again.');
+    } finally {
+      setLoading(false);
+    }
   }, []);
 
   const loadRows = useCallback(async (target: Section) => {
     const client = supabase;
     if (!client || target === 'Overview') return;
-    setLoading(true); setError('');
-    const config = tables[target];
-    const { data, error: queryError } = await client.from(config.table).select('*').order('created_at', { ascending: false }).limit(100);
-    if (queryError) setError(queryError.message); else setRows((data || []) as RowData[]);
-    setLoading(false);
+    setLoading(true); setError(''); setRows([]);
+    try {
+      const config = tables[target];
+      const { data, error: queryError } = await client.from(config.table).select('*').order('created_at', { ascending: false }).limit(100);
+      if (queryError) throw queryError;
+      setRows((data || []) as RowData[]);
+    } catch (err) {
+      console.error('Webazi records could not be loaded:', err);
+      setRows([]);
+      setError('These records could not be loaded. Check the database connection and permissions, then try again.');
+    } finally {
+      setLoading(false);
+    }
   }, []);
 
   useEffect(() => {
@@ -203,7 +228,7 @@ export default function App() {
 
   async function signOut() { if (supabase) await supabase.auth.signOut(); setSession(null); }
 
-  if ((window.location.pathname === '/request' || window.location.pathname === '/request/') && isSupabaseConfigured) return <PublicRequestForm />;
+  if (window.location.pathname === '/request' || window.location.pathname === '/request/') return <PublicRequestForm />;
 
   if (!isSupabaseConfigured) return <div className="setup-screen"><div className="login-card"><img className="brand-logo" src="/icon-192.png" alt="Webazi Digital Solutions" /><h1>Connect your admin database</h1><p>Add the Supabase project URL and public anon key to the Vercel environment variables for this project.</p><code>VITE_SUPABASE_URL<br/>VITE_SUPABASE_ANON_KEY</code><p className="muted">Never place a service-role key or admin secret in frontend environment variables.</p></div></div>;
 
