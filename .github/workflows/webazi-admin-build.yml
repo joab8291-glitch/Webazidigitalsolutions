@@ -1,22 +1,33 @@
-name: Webazi admin build
+name: Webazi website build and validation
 on:
   pull_request:
     paths:
+      - '*.html'
+      - 'blog/**'
+      - 'assets/**'
       - 'admin-dashboard/**'
+      - 'scripts/**'
+      - 'vercel.json'
+      - '.github/workflows/webazi-admin-build.yml'
   push:
     branches: [main]
     paths:
+      - '*.html'
+      - 'blog/**'
+      - 'assets/**'
       - 'admin-dashboard/**'
+      - 'scripts/**'
+      - 'vercel.json'
+      - '.github/workflows/webazi-admin-build.yml'
 jobs:
-  build:
+  build-and-check:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: admin-dashboard
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm ci
-      - run: npm run build
+      - name: Build public website and admin app
+        run: node scripts/build-site.mjs
+      - name: Validate routes, metadata, assets and enquiry links
+        run: node scripts/check-site.mjs
