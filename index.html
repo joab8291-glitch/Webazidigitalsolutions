@@ -624,6 +624,7 @@ button,input,select,textarea{max-width:100%}
 @font-face{font-family:"Font Awesome 6 Free";font-style:normal;font-weight:900;font-display:swap;src:url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/webfonts/fa-solid-900.woff2") format("woff2");}
 @font-face{font-family:"Font Awesome 6 Brands";font-style:normal;font-weight:400;font-display:swap;src:url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/webfonts/fa-brands-400.woff2") format("woff2");}
 </style>
+<link rel="stylesheet" href="/assets/css/premium-ui.css"/>
 </head>
 <body>
 
@@ -682,7 +683,7 @@ button,input,select,textarea{max-width:100%}
       <li><a href="/#page-pricing" onclick="showPage('pricing');return false;" id="n-pricing">Pricing</a></li>
       <li><a href="/#page-about" onclick="showPage('about');return false;" id="n-about">About</a></li>
       <li><a href="/blog/" id="n-blog">Blog</a></li>
-      <li><a href="https://portfolio.webazi.co.ke" target="_blank" rel="noopener noreferrer">My Work</a></li>
+      
       <li><a href="/request"  id="n-contact" class="nav-cta">Contact</a></li>
     </ul>
     <div class="nav-right">
@@ -723,13 +724,12 @@ button,input,select,textarea{max-width:100%}
     <div class="hero-glow"></div>
     <div class="hero-glow2"></div>
     <div class="hero-content">
-      <div class="eyebrow"><i class="fas fa-map-marker-alt"></i> Parklands, Nairobi · Kenya</div>
-      <h1>We Build Brands That <span>Stand Out Online</span></h1>
-      <p>Webazi Digital Solutions is a web design, SEO and digital marketing company in Parklands, Nairobi, serving businesses across Kenya. From stunning websites to powerful SEO and social media management, we deliver results-driven digital services that grow your business.</p>
+      <div class="eyebrow"><i class="fas fa-location-dot" aria-hidden="true"></i> Parklands, Nairobi · Serving Kenya-wide</div>
+      <h1>We Build Digital Experiences That <span>Move Business Forward.</span></h1>
+      <p>From high-performing websites and e-commerce to SEO, digital marketing and custom business systems, we help Kenyan businesses turn great ideas into measurable progress.</p>
       <div class="hero-btns">
-        <button class="btn-p" onclick="showPage('services')">Explore Services</button>
-        <button class="btn-o" onclick="window.location.assign('/request')">Get Free Quote</button>
-        <a href="https://portfolio.webazi.co.ke" target="_blank" rel="noopener noreferrer" class="btn-o" style="display:inline-flex;align-items:center;gap:8px;"><i class="fas fa-briefcase"></i> Our Portfolio</a>
+        <a class="btn-p" href="/request">Start Your Project <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        <a class="btn-o" href="https://portfolio.webazi.co.ke" target="_blank" rel="noopener noreferrer"><i class="fas fa-briefcase" aria-hidden="true"></i> Explore Our Work</a>
       </div>
       <div class="hero-stats" aria-label="Webazi service commitments">
         <div class="stat"><p class="stat-number">Kenya</p><p>Wide Service</p></div>
@@ -737,6 +737,14 @@ button,input,select,textarea{max-width:100%}
         <div class="stat"><p class="stat-number">30 Days</p><p>Post-Launch Support</p></div>
       </div>
     </div>
+    <aside class="hero-showcase" aria-label="Featured Webazi project: Airtime Hub">
+      <img src="/assets/images/portfolio-airtime-hub-164966bb.png" width="1110" height="550" alt="Airtime Hub e-commerce website interface built by Webazi" fetchpriority="high" decoding="async"/>
+      <div class="hero-showcase-meta">
+        <div><strong>Airtime Hub</strong><div class="hero-showcase-caption">A live e-commerce experience built by Webazi.</div></div>
+        <span class="hero-showcase-pill">Live project</span>
+      </div>
+      <div class="hero-showcase-caption"><a class="hero-showcase-link" href="https://airtime.webazi.co.ke" target="_blank" rel="noopener noreferrer">View live project <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a></div>
+    </aside>
   </section>
 
   <!-- VALUE STRIP -->
@@ -888,7 +896,7 @@ button,input,select,textarea{max-width:100%}
     </div>
     <div id="tp-websites" class="tp active">
       <div class="grid-4">
-        <div class="price-card"><h3>Starter</h3><p class="psub">1-Page Site</p><div class="pamount">KES 20,000</div><p class="pdur">Ready in 5 days</p><ul class="plist"><li><i class="fas fa-check"></i>Single responsive page</li><li><i class="fas fa-check"></i>Mobile optimised</li><li><i class="fas fa-check"></i>WhatsApp button</li><li><i class="fas fa-check"></i>1 revision</li></ul><button class="btn-buy" onclick="waOrder('Starter Website - KES 20,000')">Order via WhatsApp</button></div>
+        <div class="price-card"><h3>Starter</h3><p class="psub">1-Page Site</p><div class="pamount">KES 20,000</div><p class="pdur">Ready in 5 days</p><ul class="plist"><li><i class="fas fa-check"></i>Single responsive page</li><li><i class="fas fa-check"></i>Mobile optimised</li><li><i class="fas fa-check"></i>WhatsApp button</li><li><i class="fas fa-check"></i>1 revision</li></ul><button class="btn-buy" onclick="waOrder('Starter Website - KES 20,000')">Request this package</button></div>
         <div class="price-card"><h3>Business</h3><p class="psub">Up to 5 Pages</p><div class="pamount">KES 25,000</div><p class="pdur">Ready in 7 days</p><ul class="plist"><li><i class="fas fa-check"></i>5-page responsive site</li><li><i class="fas fa-check"></i>Basic SEO included</li><li><i class="fas fa-check"></i>Google Maps & Analytics</li><li><i class="fas fa-check"></i>2 revisions</li></ul><button class="btn-buy" onclick="waOrder('Business Website - KES 25,000')">Order via WhatsApp</button></div>
         <div class="price-card pop"><div class="pop-badge"><i class="fas fa-star"></i> Most Popular</div><h3>Professional</h3><p class="psub">Up to 15 Pages</p><div class="pamount">KES 55,000</div><p class="pdur">Ready in 10 days</p><ul class="plist"><li><i class="fas fa-check"></i>15-page elegant website</li><li><i class="fas fa-check"></i>Full SEO optimisation</li><li><i class="fas fa-check"></i>Blog, Maps & Analytics</li><li><i class="fas fa-check"></i>E-commerce ready</li><li><i class="fas fa-check"></i>3 revisions</li></ul><button class="btn-buy" onclick="waOrder('Professional Website - KES 55,000')">Order via WhatsApp</button></div>
         <div class="price-card"><h3>Enterprise</h3><p class="psub">Up to 30 Pages</p><div class="pamount">KES 100,000</div><p class="pdur">Ready in 14 days</p><ul class="plist"><li><i class="fas fa-check"></i>30-page premium site</li><li><i class="fas fa-check"></i>SEO & Google Business Profile</li><li><i class="fas fa-check"></i>M-Pesa integration</li><li><i class="fas fa-check"></i>Content writing</li></ul><button class="btn-buy" onclick="waOrder('Enterprise Website - KES 100,000')">Order via WhatsApp</button></div>
@@ -1016,12 +1024,12 @@ button,input,select,textarea{max-width:100%}
       <h2 class="sec-title">Frequently Asked Questions</h2>
     </div>
     <div class="fwrap">
-      <div class="fi"><div class="fq">How long does it take to build a website? <i class="fas fa-chevron-down"></i></div><div class="fanswer">Starter (1 page): 2–5 days. Business (5 pages): 7 days. Professional (15 pages): 10 days. Enterprise: up to 14 days.</div></div>
-      <div class="fi"><div class="fq">Do you provide domain and hosting? <i class="fas fa-chevron-down"></i></div><div class="fanswer">Domain and hosting are not included but we guide you through purchasing them at cost price. We recommend Namecheap or Hostinger.</div></div>
-      <div class="fi"><div class="fq">Will my website work on mobile phones? <i class="fas fa-chevron-down"></i></div><div class="fanswer">Yes — every website we build is fully responsive and tested on Android, iPhone, tablets and desktop.</div></div>
-      <div class="fi"><div class="fq">Can you integrate M-Pesa on my website? <i class="fas fa-chevron-down"></i></div><div class="fanswer">Yes — we offer Daraja STK Push integration. You'll need a registered Safaricom Daraja account (we guide you through setup).</div></div>
-      <div class="fi"><div class="fq">How many revisions are included? <i class="fas fa-chevron-down"></i></div><div class="fanswer">Starter: 1 revision. Business: 2. Professional: 3. Additional revisions are KES 2,000 per round.</div></div>
-      <div class="fi"><div class="fq">Do you offer social media separately? <i class="fas fa-chevron-down"></i></div><div class="fanswer">Yes — standalone social media starts at KES 15,000/month. Minimum 3-month commitment applies.</div></div>
+      <div class="fi"><button class="fq" type="button" aria-expanded="false" aria-controls="faq-answer-1">How long does it take to build a website? <i class="fas fa-chevron-down" aria-hidden="true"></i></button><div class="fanswer" id="faq-answer-1">Starter (1 page): 2–5 days. Business (5 pages): 7 days. Professional (15 pages): 10 days. Enterprise: up to 14 days.</div></div>
+      <div class="fi"><button class="fq" type="button" aria-expanded="false" aria-controls="faq-answer-2">Do you provide domain and hosting? <i class="fas fa-chevron-down" aria-hidden="true"></i></button><div class="fanswer" id="faq-answer-2">Domain and hosting are not included but we guide you through purchasing them at cost price. We recommend Namecheap or Hostinger.</div></div>
+      <div class="fi"><button class="fq" type="button" aria-expanded="false" aria-controls="faq-answer-3">Will my website work on mobile phones? <i class="fas fa-chevron-down" aria-hidden="true"></i></button><div class="fanswer" id="faq-answer-3">Yes — every website we build is fully responsive and tested on Android, iPhone, tablets and desktop.</div></div>
+      <div class="fi"><button class="fq" type="button" aria-expanded="false" aria-controls="faq-answer-4">Can you integrate M-Pesa on my website? <i class="fas fa-chevron-down" aria-hidden="true"></i></button><div class="fanswer" id="faq-answer-4">Yes — we offer Daraja STK Push integration. You'll need a registered Safaricom Daraja account (we guide you through setup).</div></div>
+      <div class="fi"><button class="fq" type="button" aria-expanded="false" aria-controls="faq-answer-5">How many revisions are included? <i class="fas fa-chevron-down" aria-hidden="true"></i></button><div class="fanswer" id="faq-answer-5">Starter: 1 revision. Business: 2. Professional: 3. Additional revisions are KES 2,000 per round.</div></div>
+      <div class="fi"><button class="fq" type="button" aria-expanded="false" aria-controls="faq-answer-6">Do you offer social media separately? <i class="fas fa-chevron-down" aria-hidden="true"></i></button><div class="fanswer" id="faq-answer-6">Yes — standalone social media starts at KES 15,000/month. Minimum 3-month commitment applies.</div></div>
     </div>
   </section>
 </div>
@@ -1413,11 +1421,9 @@ button,input,select,textarea{max-width:100%}
 </footer>
 
 <!-- Mobile Call Bar -->
-<div class="mobile-call-bar">
-  <a href="tel:+254729914983" class="mcb-btn"><i class="fas fa-phone"></i>Call</a>
-  <a href="/request" class="mcb-btn"><i class="fas fa-comment-dots"></i>Request</a>
-  <a href="mailto:info@webazi.co.ke" class="mcb-btn"><i class="fas fa-envelope"></i>Email</a>
-  <a href="/request"  class="mcb-btn" style="cursor:pointer;"><i class="fas fa-paper-plane"></i>Quote</a>
+<div class="mobile-call-bar" aria-label="Quick contact actions">
+  <a href="tel:+254729914983" class="mcb-btn"><i class="fas fa-phone" aria-hidden="true"></i><span>Call Webazi</span></a>
+  <a href="/request" class="mcb-btn"><i class="fas fa-paper-plane" aria-hidden="true"></i><span>Get a Quote</span></a>
 </div>
 
 <!-- WhatsApp Float -->
@@ -1526,10 +1532,11 @@ function switchPTab(tab,btn,e){
 // ── FAQ ──
 document.querySelectorAll('.fq').forEach(q=>{
   q.addEventListener('click',()=>{
-    const a=q.nextElementSibling,icon=q.querySelector('i'),open=a&&a.style.display==='block';
+    const a=q.nextElementSibling,icon=q.querySelector('i'),open=q.getAttribute('aria-expanded')==='true';
     document.querySelectorAll('.fanswer').forEach(x=>x.style.display='none');
+    document.querySelectorAll('.fq').forEach(x=>x.setAttribute('aria-expanded','false'));
     document.querySelectorAll('.fq i').forEach(x=>x.style.transform='');
-    if(!open){a.style.display='block';icon.style.transform='rotate(180deg)';}
+    if(!open&&a){a.style.display='block';q.setAttribute('aria-expanded','true');if(icon)icon.style.transform='rotate(180deg)';}
   });
 });
 
@@ -1544,21 +1551,15 @@ function showContact(method){
 }
 
 // ── SEND EMAIL ──
-async function sendEmail(){
-  const name=document.getElementById('e-name').value.trim();
-  const email=document.getElementById('e-email').value.trim();
-  const phone=document.getElementById('e-phone').value.trim();
-  const service=document.getElementById('e-service').value;
-  const msg=document.getElementById('e-msg').value.trim();
+function sendEmail(){
+  const name=(document.getElementById('e-name').value||'').trim();
+  const email=(document.getElementById('e-email').value||'').trim();
+  const phone=(document.getElementById('e-phone').value||'').trim();
+  const service=(document.getElementById('e-service').value||'General enquiry').trim();
+  const msg=(document.getElementById('e-msg').value||'').trim();
   if(!name||!email||!msg){alert('Please fill in all required fields.');return;}
-  try{
-    const client=await getSupabaseClient();
-    const {error}=await client.from('agency_enquiries').insert({name,email,phone:phone||null,service:service||'General enquiry',message:msg,status:'New'});
-    if(error)console.error('Agency enquiry save failed:',error.message);
-  }catch(error){console.error('Agency enquiry could not be saved:',error);}
-  const subject=encodeURIComponent(`Website Inquiry - ${service}`);
-  const body=encodeURIComponent(`Name: ${name}\nPhone: ${phone}\nService: ${service}\n\nMessage:\n${msg}`);
-  window.open(`mailto:info@webazi.co.ke?subject=${subject}&body=${body}`,'_blank');
+  const params=new URLSearchParams({name,email,phone,service,message:msg});
+  window.location.assign('/request?'+params.toString());
 }
 
 // ── SEND WHATSAPP + GENERATE PROJECT CODE ──
@@ -1653,9 +1654,7 @@ document.querySelectorAll('.card,.pstep,.tc,.bc,.vc,.gc,.price-card').forEach(el
 window.addEventListener('scroll',()=>{
   document.getElementById('backTop').classList.toggle('show',window.scrollY>400);
 });
-setTimeout(()=>{
-  if(!sessionStorage.getItem('waPopupClosed')) document.getElementById('waPopup').classList.add('show');
-},10000);
+// No timed sales popup: visitors can explore the site without interruption.
 function closeWaPopup(){
   document.getElementById('waPopup').classList.remove('show');
   sessionStorage.setItem('waPopupClosed','1');
