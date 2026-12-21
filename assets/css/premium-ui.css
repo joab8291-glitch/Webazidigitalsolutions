@@ -34,7 +34,7 @@ nav{backdrop-filter:blur(18px);background:rgba(8,20,43,.94)!important;border-bot
 .hero-glow{background:radial-gradient(circle,rgba(25,197,230,.16),transparent 70%)!important;right:-90px;top:-110px}
 .hero-glow2{background:radial-gradient(circle,rgba(71,120,255,.13),transparent 70%)!important}
 .hero-content{
-  width:min(100%,1440px)!important;max-width:1440px!important;
+  width:min(100%,1440px)!important;max-width:1440px!important;padding-right:clamp(470px,44vw,650px)!important;
   margin:0 auto!important;padding:clamp(68px,8vw,112px) clamp(22px,5.5vw,82px)!important;
   text-align:left!important;align-items:flex-start!important;
 }
@@ -115,6 +115,23 @@ nav{backdrop-filter:blur(18px);background:rgba(8,20,43,.94)!important;border-bot
 }
 .mobile-call-bar .mcb-btn:last-child{background:linear-gradient(120deg,#ff6b00,#ff9138);border-color:transparent}
 .mobile-call-bar .mcb-btn i{color:inherit;font-size:1rem}
+
+/* Dedicated service-page layouts */
+.hero-copy{max-width:760px}
+.hero-copy h1{font-size:clamp(2.4rem,5vw,4.5rem);line-height:1.06;letter-spacing:-.05em;color:#fff}
+.hero-copy>p{max-width:680px;color:#c3cee0;line-height:1.8}
+.hero-panel{border:1px solid var(--wbz-line)!important;border-radius:22px!important;background:linear-gradient(145deg,rgba(20,40,75,.98),rgba(12,27,53,.98))!important;box-shadow:0 24px 65px rgba(0,0,0,.22)}
+.hero-panel h2{letter-spacing:-.03em}
+.actions .btn{min-height:49px;border-radius:12px!important}
+.actions .btn.alt{border-color:rgba(164,190,232,.34)!important}
+.content-section{padding-top:clamp(54px,7vw,92px);padding-bottom:clamp(54px,7vw,92px)}
+.section-heading h2{letter-spacing:-.04em}
+.service-grid{gap:18px}
+.service-card{background:linear-gradient(145deg,rgba(20,40,75,.96),rgba(12,27,53,.96))!important;border:1px solid var(--wbz-line)!important;box-shadow:0 12px 34px rgba(0,0,0,.12);transition:transform .22s ease,border-color .22s ease}
+.service-card:hover{transform:translateY(-4px);border-color:rgba(25,197,230,.42)!important}
+.service-card h3{letter-spacing:-.02em}
+.breadcrumb a{color:#77dff3}
+@media(max-width:760px){.hero-copy h1{font-size:clamp(2.35rem,9vw,3.5rem)}.hero-panel{margin-top:28px}.actions{flex-wrap:wrap}.actions .btn{width:100%;justify-content:center}}
 
 /* Dedicated service pages and editorial pages */
 .service-page,.service-layout,.service-main{color:var(--text)}
