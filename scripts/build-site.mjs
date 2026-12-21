@@ -115,27 +115,35 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}
 `;
 
 // Route website enquiry and quote CTAs into the no-login request form instead of WhatsApp.
-for (const entry of await readdir(siteDist, { withFileTypes: true })) {
-  if (!entry.isFile() || !entry.name.endsWith('.html')) continue;
-  const filePath = join(siteDist, entry.name);
-  const html = await readFile(filePath, 'utf8');
-  const updated = html
-    .replace('</head>', enquiryStyles + '\n</head>')
-    // Route every public WhatsApp destination to the shared Webazi request form.
-    .replace(/https?:\/\/(?:api\.)?whatsapp\.com\/send\?[^\s"'`<>]*/gi, '/request')
-    .replace(/https?:\/\/wa\.me\/[^\s"'`<>]*/gi, '/request')
-    .replace(/whatsapp:\/\/send\?[^\s"'`<>]*/gi, '/request')
-    .replaceAll('fab fa-whatsapp', 'fas fa-comment-dots')
-    .replaceAll('fa-whatsapp', 'fa-comment-dots')
-    .replaceAll('fab fa-comment-dots', 'fas fa-comment-dots')
-    .replaceAll('Open WhatsApp Chat', 'Send Request')
-    .replaceAll('WhatsApp Us', 'Send a Request')
-    .replaceAll('Chat Now', 'Send a Request')
-    .replaceAll('aria-label="WhatsApp"', 'aria-label="Send a request"')
-    .replaceAll('Order via WhatsApp', 'Send Enquiry')
-    .replaceAll('Get This Quote on WhatsApp', 'Request This Quote')
-    .replaceAll('Confirm Booking via WhatsApp', 'Confirm Booking')
-    .replaceAll('Request Call Back via WhatsApp', 'Request a Call Back');
-  if (updated !== html) await writeFile(filePath, updated, 'utf8');
+async function processPublicHtml(directory) {
+  for (const entry of await readdir(directory, { withFileTypes: true })) {
+    const filePath = join(directory, entry.name);
+    if (entry.isDirectory()) {
+      // The admin application is a separate private workspace; do not rewrite its generated HTML.
+      if (entry.name !== 'admin') await processPublicHtml(filePath);
+      continue;
+    }
+    if (!entry.isFile() || !entry.name.endsWith('.html')) continue;
+    const html = await readFile(filePath, 'utf8');
+    const updated = html
+      .replace('</head>', enquiryStyles + '\n</head>')
+      // Route every public WhatsApp destination to the shared Webazi request form.
+      .replace(/https?:\/\/(?:api\.)?whatsapp\.com\/send\?[^\s"'`<>]*/gi, '/request')
+      .replace(/https?:\/\/wa\.me\/[^\s"'`<>]*/gi, '/request')
+      .replace(/whatsapp:\/\/send\?[^\s"'`<>]*/gi, '/request')
+      .replaceAll('fab fa-whatsapp', 'fas fa-comment-dots')
+      .replaceAll('fa-whatsapp', 'fa-comment-dots')
+      .replaceAll('fab fa-comment-dots', 'fas fa-comment-dots')
+      .replaceAll('Open WhatsApp Chat', 'Send Request')
+      .replaceAll('WhatsApp Us', 'Send a Request')
+      .replaceAll('Chat Now', 'Send a Request')
+      .replaceAll('aria-label="WhatsApp"', 'aria-label="Send a request"')
+      .replaceAll('Order via WhatsApp', 'Send Enquiry')
+      .replaceAll('Get This Quote on WhatsApp', 'Request This Quote')
+      .replaceAll('Confirm Booking via WhatsApp', 'Confirm Booking')
+      .replaceAll('Request Call Back via WhatsApp', 'Request a Call Back');
+    if (updated !== html) await writeFile(filePath, updated, 'utf8');
+  }
 }
+await processPublicHtml(siteDist);
 console.log('Webazi static website and private /admin app assembled in site-dist.');
