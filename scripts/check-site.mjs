@@ -128,6 +128,8 @@ for (const staleLabel of ['Open WhatsApp Chat', 'Request Call Back via WhatsApp'
   if (homepage.includes(staleLabel)) errors.push(`index.html: outdated contact CTA label remains: ${staleLabel}.`);
 }
 if (!homepage.includes('sendContactRequest()')) errors.push('index.html: the contact request panel is not connected to the request form.');
+if (/from\(['"]projects['"]\)\.select\(['"]\*['"]\)/.test(homepage)) errors.push('index.html: public project tracking must not query the projects table directly.');
+if (!homepage.includes("rpc('track_project'")) errors.push('index.html: public project tracking must use the allowlisted track_project RPC.');
 for (const privatePath of ['SECURITY.md', 'webazi-admin.html', 'supabase', 'admin-dashboard']) {
   if (await exists(join(output, privatePath))) errors.push(`Private/source-only path leaked into production output: ${privatePath}`);
 }
