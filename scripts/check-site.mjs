@@ -106,6 +106,22 @@ for (const url of sitemapUrls) {
 const vercel = JSON.parse(await readFile(join(root, 'vercel.json'), 'utf8'));
 const adminNoindex = vercel.headers?.some((rule) => rule.source === '/admin' && rule.headers?.some((header) => header.key.toLowerCase() === 'x-robots-tag' && /noindex/i.test(header.value)));
 if (!adminNoindex) errors.push('The /admin route must send X-Robots-Tag: noindex.');
+
+const requestRewrite = vercel.rewrites?.some((rule) => ['/request', '/request/'].includes(rule.source) && rule.destination === '/admin/index.html');
+if (!requestRewrite) errors.push('The public /request route must resolve to the request-form application.');
+const requestNoindex = vercel.headers?.some((rule) => rule.source === '/request' && rule.headers?.some((header) => header.key.toLowerCase() === 'x-robots-tag' && /noindex/i.test(header.value)));
+if (!requestNoindex) errors.push('The /request route must send X-Robots-Tag: noindex.');
+
+const allPublicHtml = (await htmlFiles(output)).filter((file) => !file.startsWith('admin/'));
+for (const file of allPublicHtml) {
+  const html = await readFile(join(output, file), 'utf8');
+  for (const match of html.matchAll(/<a\b[^>]*>/gi)) {
+    const href = attrs(match[0]).href || '';
+    if (/https?:\/\/(?:api\.)?whatsapp\.com\/send|https?:\/\/wa\.me\/|whatsapp:\/\/send/i.test(href)) {
+      errors.push(`${file}: public CTA still points directly to WhatsApp instead of /request.`);
+    }
+  }
+}
 for (const privatePath of ['SECURITY.md', 'webazi-admin.html', 'supabase', 'admin-dashboard']) {
   if (await exists(join(output, privatePath))) errors.push(`Private/source-only path leaked into production output: ${privatePath}`);
 }
