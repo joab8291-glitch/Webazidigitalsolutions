@@ -8,7 +8,7 @@ const adminDist = join(adminDir, 'dist');
 const siteDist = join(root, 'site-dist');
 const excluded = new Set([
   '.git', '.github', '.vercel', 'node_modules', 'admin-dashboard', 'site-dist',
-  'supabase', 'scripts', 'package.json', 'package-lock.json',
+  'supabase', 'scripts', 'webazi-admin.html', 'package.json', 'package-lock.json',
   '.gitignore', '.vercelignore', 'README.md', 'SECURITY.md', 'vercel.json'
 ]);
 
