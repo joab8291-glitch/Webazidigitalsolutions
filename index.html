@@ -653,7 +653,7 @@ button,input,select,textarea{max-width:100%}
     <a href="mailto:info@webazi.co.ke"><i class="fas fa-envelope"></i>info@webazi.co.ke</a>
   </div>
   <div class="tb-right">
-    <a href="/request" class="tb-soc" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+    <a href="/request" class="tb-soc" aria-label="Send a request"><i class="fas fa-comment-dots"></i></a>
     <a href="https://linkedin.com/in/joab-ndego-488ab940b" class="tb-soc" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
   </div>
 </div>
@@ -1044,9 +1044,9 @@ button,input,select,textarea{max-width:100%}
           <small>Send a message</small>
         </div>
         <div class="cm-btn" onclick="showContact('whatsapp')" id="cm-whatsapp">
-          <i class="fab fa-whatsapp"></i>
-          <span>WhatsApp</span>
-          <small>Chat instantly</small>
+          <i class="fas fa-comment-dots"></i>
+          <span>Request Form</span>
+          <small>Send project details</small>
         </div>
         <div class="cm-btn" onclick="showContact('call')" id="cm-call">
           <i class="fas fa-phone"></i>
@@ -1081,9 +1081,9 @@ button,input,select,textarea{max-width:100%}
         <button class="btn-p" onclick="sendEmail()" style="width:100%;border:none;">Send Email</button>
       </div>
 
-      <!-- WHATSAPP PANEL -->
+      <!-- PUBLIC REQUEST PANEL -->
       <div class="contact-panel" id="panel-whatsapp">
-        <h3><i class="fab fa-whatsapp" style="color:#25D366;margin-right:8px;"></i>Chat on WhatsApp</h3>
+        <h3><i class="fas fa-comment-dots" style="color:var(--orange);margin-right:8px;"></i>Send a Request to Webazi</h3>
         <div class="fg"><label>Your Name</label><input type="text" id="w-name" placeholder="Your full name"/></div>
         <div class="fg"><label>Service Interested In</label>
           <select id="w-service">
@@ -1100,9 +1100,9 @@ button,input,select,textarea{max-width:100%}
           </select>
         </div>
         <div class="fg"><label>Message (Optional)</label><textarea id="w-msg" placeholder="Briefly describe your project..."></textarea></div>
-        <a href="/request" class="wa-btn" >
-          <i class="fab fa-whatsapp" style="font-size:1.2rem;"></i> Open WhatsApp Chat
-        </a>
+        <button type="button" class="wa-btn" onclick="sendContactRequest()">
+          <i class="fas fa-paper-plane" style="font-size:1.1rem;"></i> Send Request to Webazi
+        </button>
       </div>
 
       <!-- CALL PANEL -->
@@ -1120,27 +1120,27 @@ button,input,select,textarea{max-width:100%}
           <div class="fg"><label>Your Name</label><input type="text" id="c-name" placeholder="Your full name"/></div>
           <div class="fg"><label>Your Number</label><input type="tel" id="c-phone" placeholder="+254 7XX XXX XXX"/></div>
           <div class="fg"><label>Preferred Time</label><input type="text" id="c-time" placeholder="e.g. Today 3PM, Tomorrow morning"/></div>
-          <button class="call-btn" onclick="requestCallback()" style="width:100%;font-family:'Poppins',sans-serif;font-size:.93rem;">Request Call Back via WhatsApp</button>
+          <button class="call-btn" onclick="requestCallback()" style="width:100%;font-family:'Poppins',sans-serif;font-size:.93rem;">Request a Call Back</button>
         </div>
       </div>
 
       <!-- BOOKING -->
       <h3 style="text-align:center;margin-top:60px;margin-bottom:8px;font-weight:700;"><i class="fas fa-calendar-check"></i> Book a Free Consultation</h3>
-      <p style="text-align:center;color:var(--sub);font-size:.85rem;margin-bottom:0;">Pick a date and we'll confirm via WhatsApp.</p>
+      <p style="text-align:center;color:var(--sub);font-size:.85rem;margin-bottom:0;">Pick a date and time. We'll contact you to confirm.</p>
       <div class="booking-box">
         <div class="fg"><label>Full Name</label><input type="text" id="bk-name" placeholder="Your full name"/></div>
         <div class="fg-row">          <div class="fg"><label>Preferred Date</label><input type="date" id="bk-date"/></div>
           <div class="fg"><label>Preferred Time</label><input type="time" id="bk-time"/></div>
         </div>
         <div class="fg"><label>What would you like to discuss?</label><textarea id="bk-msg" placeholder="Briefly describe..."></textarea></div>
-        <button class="call-btn" style="width:100%;font-family:'Poppins',sans-serif;" onclick="bookConsultation()">Confirm Booking via WhatsApp</button>
+        <button class="call-btn" style="width:100%;font-family:'Poppins',sans-serif;" onclick="bookConsultation()">Request Consultation</button>
       </div>
 
       <!-- CONTACT INFO -->
       <div class="ci-grid" style="margin-top:60px;">
         <div>
           <h3 style="font-weight:700;margin-bottom:24px;">Direct Contact Info</h3>
-          <div class="ci-item"><div class="ci-icon"><i class="fab fa-whatsapp"></i></div><div><h4>WhatsApp</h4><a href="/request">+254 729 914 983</a></div></div>
+          <div class="ci-item"><div class="ci-icon"><i class="fas fa-comment-dots"></i></div><div><h4>Request Form</h4><a href="/request">Send a project request</a></div></div>
           <div class="ci-item"><div class="ci-icon"><i class="fas fa-phone"></i></div><div><h4>Phone</h4><a href="tel:+254729914983">+254 729 914 983</a></div></div>
           <div class="ci-item"><div class="ci-icon"><i class="fas fa-envelope"></i></div><div><h4>Email</h4><a href="mailto:info@webazi.co.ke">info@webazi.co.ke</a></div></div>
           <div class="ci-item"><div class="ci-icon"><i class="fas fa-map-marker-alt"></i></div><div><h4>Location</h4><p>Parklands, Nairobi, Kenya</p></div></div>
@@ -1366,7 +1366,7 @@ button,input,select,textarea{max-width:100%}
       </div>
       <p>A Parklands, Nairobi-based digital agency helping businesses thrive online through web design, SEO, social media and branding.</p>
       <div class="fsocs">
-        <a href="/request" class="fsoc" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        <a href="/request" class="fsoc" aria-label="Send a request"><i class="fas fa-comment-dots"></i></a>
         <a href="https://linkedin.com/in/joab-ndego-488ab940b" class="fsoc" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
         <a href="mailto:info@webazi.co.ke" class="fsoc" aria-label="Email us"><i class="fas fa-envelope"></i></a>
         <span class="fsoc" aria-hidden="true"><i class="fab fa-facebook-f"></i></span>
@@ -1400,7 +1400,7 @@ button,input,select,textarea{max-width:100%}
       <li><span><i class="fas fa-map-marker-alt" style="color:var(--orange);margin-right:6px;"></i>Parklands, Nairobi</span></li>
       <li><a href="tel:+254729914983"><i class="fas fa-phone" style="color:var(--orange);margin-right:6px;"></i>0729 914 983</a></li>
       <li><a href="mailto:info@webazi.co.ke"><i class="fas fa-envelope" style="color:var(--orange);margin-right:6px;"></i>info@webazi.co.ke</a></li>
-      <li><a href="/request"><i class="fab fa-whatsapp" style="color:var(--orange);margin-right:6px;"></i>WhatsApp Us</a></li>
+      <li><a href="/request"><i class="fas fa-comment-dots" style="color:var(--orange);margin-right:6px;"></i>Send a Request</a></li>
     </ul></div>
   </div>
   <div class="fbot">
@@ -1415,7 +1415,7 @@ button,input,select,textarea{max-width:100%}
 <!-- Mobile Call Bar -->
 <div class="mobile-call-bar">
   <a href="tel:+254729914983" class="mcb-btn"><i class="fas fa-phone"></i>Call</a>
-  <a href="/request" class="mcb-btn"><i class="fab fa-whatsapp"></i>WhatsApp</a>
+  <a href="/request" class="mcb-btn"><i class="fas fa-comment-dots"></i>Request</a>
   <a href="mailto:info@webazi.co.ke" class="mcb-btn"><i class="fas fa-envelope"></i>Email</a>
   <a href="/request"  class="mcb-btn" style="cursor:pointer;"><i class="fas fa-paper-plane"></i>Quote</a>
 </div>
@@ -1424,7 +1424,7 @@ button,input,select,textarea{max-width:100%}
 <a href="/request"
    class="wa-float"
    target="_blank" rel="noopener noreferrer"
-   aria-label="Chat with us on WhatsApp">
+   aria-label="Send a request to Webazi">
    <i class="fab fa-whatsapp"></i>
 </a>
 
@@ -1436,9 +1436,9 @@ button,input,select,textarea{max-width:100%}
 
 <!-- WhatsApp Popup -->
 <div class="wa-popup" id="waPopup">
-  <button class="wa-popup-close" type="button" aria-label="Close WhatsApp message" onclick="closeWaPopup()"><i class="fas fa-times"></i></button>
-  <p> Hi! Need a website or digital help? Chat with us now.</p>
-  <a href="/request" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> Chat Now</a>
+  <button class="wa-popup-close" type="button" aria-label="Close request prompt" onclick="closeWaPopup()"><i class="fas fa-times"></i></button>
+  <p>Need a website or digital service? Send your request to our team.</p>
+  <a href="/request"><i class="fas fa-paper-plane"></i> Send a Request</a>
 </div>
 
 <!-- EXIT POPUP -->
@@ -1564,9 +1564,10 @@ async function sendEmail(){
 // ── SEND WHATSAPP + GENERATE PROJECT CODE ──
 // Unguessable project code (30 bits of crypto randomness, ambiguous characters removed)
 function genCode(){const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',b=new Uint8Array(6);crypto.getRandomValues(b);return 'WBZ-'+new Date().getFullYear()+'-'+Array.from(b,x=>a[x%32]).join('');}
-function sendWhatsApp(){
+function sendContactRequest(){
   const name=(document.getElementById('w-name').value||'').trim();
-  const service=(document.getElementById('w-service').value||'General Inquiry').trim();
+  const selectedService=(document.getElementById('w-service').value||'').trim();
+  const service=selectedService && !selectedService.toLowerCase().startsWith('select') ? selectedService : 'Other';
   const msg=(document.getElementById('w-msg').value||'').trim();
   const params=new URLSearchParams({name,service,message:msg});
   window.location.href='/request?'+params.toString();
@@ -1583,7 +1584,7 @@ function requestCallback(){
   const name=(document.getElementById('c-name').value||'').trim();
   const phone=(document.getElementById('c-phone').value||'').trim();
   const time=(document.getElementById('c-time').value||'').trim();
-  const params=new URLSearchParams({name,service:'Request a callback',message:'Preferred callback time: '+(time||'As soon as possible')+'; Phone: '+(phone||'To be provided')});
+  const params=new URLSearchParams({name,phone,service:'Request a callback',message:'Preferred callback time: '+(time||'As soon as possible')+'; Phone: '+(phone||'To be provided')});
   window.location.href='/request?'+params.toString();
 }
 
