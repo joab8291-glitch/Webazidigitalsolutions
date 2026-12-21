@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build output
+site-dist/
+dist/
+**/dist/
+
+# TypeScript build cache
+*.tsbuildinfo
+
+# Local environment and deployment state
+.env
+.env.*
+!.env.example
+.vercel/
+
+# Logs and OS files
+*.log
+.DS_Store

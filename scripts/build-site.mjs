@@ -13,7 +13,7 @@ const excluded = new Set([
 ]);
 
 const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm';
-execFileSync(npm, ['install', '--no-audit', '--no-fund'], { cwd: adminDir, stdio: 'inherit' });
+execFileSync(npm, ['ci', '--no-audit', '--no-fund'], { cwd: adminDir, stdio: 'inherit' });
 execFileSync(npm, ['run', 'build'], { cwd: adminDir, stdio: 'inherit' });
 
 await rm(siteDist, { recursive: true, force: true });
