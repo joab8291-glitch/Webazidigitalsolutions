@@ -37,7 +37,7 @@
 .request-card h1{font:800 clamp(25px,3vw,32px)/1.2 Manrope,sans-serif;letter-spacing:-.8px;color:#fff;margin:0 0 9px}
 .request-form-heading>p{color:#aebed5;font-size:13px;line-height:1.6;margin:0}
 .request-card label{display:block;color:#d4deed;font-size:12px;font-weight:700;margin:15px 0}
-.request-card input,.request-card select,.request-card textarea{width:100%;min-height:49px;margin-top:8px;padding:13px 14px;border:1px solid #3a506e;border-radius:11px;background:#09172e;color:#fff;font:14px/1.5 inherit;outline:none;transition:border-color .2s,box-shadow .2s}
+.request-card input,.request-card select,.request-card textarea{width:100%;min-height:49px;margin-top:8px;padding:13px 14px;border:1px solid #3a506e;border-radius:11px;background:#09172e;color:#fff;font-family:inherit;font-size:14px;line-height:1.5;outline:none;transition:border-color .2s,box-shadow .2s}
 .request-card input::placeholder,.request-card textarea::placeholder{color:#8092ad}
 .request-card input:focus,.request-card select:focus,.request-card textarea:focus{border-color:#25c9e7;box-shadow:0 0 0 3px rgba(25,197,230,.13)}
 .request-card textarea{min-height:118px;resize:vertical}
