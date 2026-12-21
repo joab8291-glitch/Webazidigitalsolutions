@@ -190,3 +190,31 @@ footer{border-color:var(--wbz-line)!important}
   .hero-stats{gap:10px!important}
   .stat p{font-size:.58rem!important}
 }
+
+
+/* Floating side navigation — persistent desktop quick-access dock */
+.floating-side-nav{
+  position:fixed;z-index:1800;right:18px;top:50%;transform:translateY(-50%);
+  display:flex;flex-direction:column;align-items:stretch;gap:5px;
+  width:58px;padding:9px;border:1px solid rgba(164,190,232,.2);border-radius:22px;
+  background:rgba(7,19,41,.86);box-shadow:0 18px 55px rgba(0,0,0,.3),0 0 34px rgba(25,197,230,.07);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  transition:width .22s ease,border-color .22s ease;
+}
+.floating-side-nav:hover,.floating-side-nav:focus-within{width:164px;border-color:rgba(25,197,230,.38)}
+.floating-side-nav a{
+  min-height:43px;display:flex;align-items:center;gap:13px;padding:0 12px;
+  border:1px solid transparent;border-radius:13px;color:#aebed5;text-decoration:none;
+  white-space:nowrap;overflow:hidden;transition:background .2s ease,color .2s ease,border-color .2s ease;
+}
+.floating-side-nav a i{width:20px;flex:0 0 20px;text-align:center;font-size:15px;color:#8ca4c7}
+.floating-side-nav a span{font-size:12px;font-weight:650;opacity:0;transform:translateX(-5px);transition:opacity .18s ease,transform .18s ease}
+.floating-side-nav:hover a span,.floating-side-nav:focus-within a span{opacity:1;transform:none}
+.floating-side-nav a:hover,.floating-side-nav a.is-active{background:rgba(25,197,230,.12);border-color:rgba(25,197,230,.2);color:#fff}
+.floating-side-nav a:hover i,.floating-side-nav a.is-active i{color:#62e4f8}
+.floating-side-nav .floating-nav-cta{margin-top:5px;background:linear-gradient(130deg,#ff6b00,#ff963f);color:#fff}
+.floating-side-nav .floating-nav-cta i{color:#fff}
+.floating-side-nav .floating-nav-cta:hover{background:linear-gradient(130deg,#ff7c1d,#ffa052)}
+@media(max-width:900px){.floating-side-nav{right:10px;width:50px;padding:7px}.floating-side-nav:hover,.floating-side-nav:focus-within{width:150px}}
+@media(max-width:760px){.floating-side-nav{display:none}}
+@media(prefers-reduced-motion:reduce){.floating-side-nav,.floating-side-nav a,.floating-side-nav a span{transition:none}}
