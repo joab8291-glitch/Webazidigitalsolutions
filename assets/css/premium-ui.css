@@ -14,6 +14,9 @@ img{height:auto}
 ::selection{background:rgba(25,197,230,.28);color:#fff}
 
 /* Main navigation */
+body.drawer-open{overflow:hidden}
+.hamburger{border:0;background:transparent;color:inherit;font:inherit;align-items:center;justify-content:center;min-width:44px;min-height:44px}
+.logo:focus-visible{outline-offset:5px!important}
 nav{backdrop-filter:blur(18px);background:rgba(8,20,43,.94)!important;border-bottom:1px solid var(--wbz-line)!important}
 .nav-inner{min-height:72px}
 .logo-icon{box-shadow:0 8px 26px rgba(71,120,255,.18)}
