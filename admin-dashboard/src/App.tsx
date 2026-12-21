@@ -33,6 +33,7 @@ const fields: Record<Exclude<Section, 'Overview'>, Field[]> = {
   Services: [{key:'name',label:'Service name',required:true},{key:'category',label:'Category',required:true},{key:'starting_price_kes',label:'Starting price (KES)',type:'number'},{key:'active',label:'Visibility',type:'select',options:['Active','Inactive']},{key:'description',label:'Description',type:'textarea'}]
 };
 const defaults: Record<string, unknown> = { priority:'Normal', budget_kes:0, total_kes:0, starting_price_kes:0, active:'Active', issue_date:new Date().toISOString().slice(0,10) };
+const requestServices = ['Web Design', 'E-commerce Website', 'SEO Services', 'Digital Marketing', 'Graphic Design', 'M-Pesa Integration', 'Other'];
 
 
 
@@ -64,8 +65,10 @@ function generateInvoicePdf(row: RowData) {
 
 function PublicRequestForm() {
  const bookingParams = new URLSearchParams(window.location.search);
- const [name,setName]=useState(bookingParams.get('name') || ''); const [phone,setPhone]=useState(''); const [email,setEmail]=useState('');
- const [service,setService]=useState(bookingParams.get('service') || 'Web Design'); const [message,setMessage]=useState(bookingParams.get('message') || '');
+ const requestedService = (bookingParams.get('service') || '').trim().slice(0, 100);
+ const availableServices = requestedService && !requestServices.includes(requestedService) ? [...requestServices, requestedService] : requestServices;
+ const [name,setName]=useState((bookingParams.get('name') || '').slice(0, 100)); const [phone,setPhone]=useState((bookingParams.get('phone') || '').slice(0, 30)); const [email,setEmail]=useState('');
+ const [service,setService]=useState(requestedService || 'Web Design'); const [message,setMessage]=useState((bookingParams.get('message') || '').slice(0, 3000));
  const [busy,setBusy]=useState(false); const [sent,setSent]=useState(false); const [error,setError]=useState('');
  async function submit(e:FormEvent){e.preventDefault();if(!supabase){setError('The request form is temporarily unavailable. Please call Webazi directly.');return;}setBusy(true);setError('');
  try {
@@ -83,7 +86,7 @@ function PublicRequestForm() {
  <label>Your name<input value={name} onChange={e=>setName(e.target.value)} required maxLength={100}/></label>
  <label>Contact number<input type="tel" value={phone} onChange={e=>setPhone(e.target.value)} required minLength={7} maxLength={30} placeholder="+254 7xx xxx xxx"/></label>
  <label>Email (optional)<input type="email" value={email} onChange={e=>setEmail(e.target.value)} maxLength={254}/></label>
- <label>Service<select value={service} onChange={e=>setService(e.target.value)}>{['Web Design','E-commerce Website','SEO Services','Digital Marketing','Graphic Design','M-Pesa Integration','Other'].map(x=><option key={x}>{x}</option>)}</select></label>
+ <label>Service<select value={service} onChange={e=>setService(e.target.value)}>{availableServices.map(x=><option key={x}>{x}</option>)}</select></label>
  <label>Your message<textarea value={message} onChange={e=>setMessage(e.target.value)} required minLength={5} maxLength={3000} rows={5}/></label>
  {error&&<div className="error">{error}</div>}<button className="primary full" disabled={busy}>{busy?'Sending…':'Send request to Webazi'}</button>
  <div className="secure-note"><ShieldCheck size={15}/> No customer account required</div></>}
