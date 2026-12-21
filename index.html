@@ -631,7 +631,7 @@ button,input,select,textarea{max-width:100%}
 
 <!-- LOADER -->
 <div id="loader" aria-hidden="true">
-  <video id="introVideo" muted playsinline autoplay preload="metadata" disablepictureinpicture aria-hidden="true" tabindex="-1">
+  <video id="introVideo" muted playsinline autoplay preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1">
     <source src="intro.mp4" type="video/mp4"/>
     <source src="intro.webm" type="video/webm"/>
   </video>
@@ -1602,31 +1602,53 @@ document.querySelectorAll('.card,.pstep,.tc,.bc,.vc,.gc,.price-card').forEach(el
   el.style.opacity=0;el.style.transform='translateY(20px)';el.style.transition='opacity .5s ease,transform .5s ease';obs.observe(el);
 });
 // ── LOADER ──
-// Plays intro.mp4 once per visit. Skipped (site shows straight away) on reduced-motion,
-// data-saver / 2G, repeat visits in the same session, or if the video can't start in time.
+// Play the complete intro once per visit. Only skip for accessibility/data-saver
+// preferences or when playback genuinely cannot start.
 (function(){
   var loader=document.getElementById('loader'),v=document.getElementById('introVideo');
   var done=false,started=false,startTimer;
-  function finish(delay){
-    if(done)return;done=true;
+  function finish(){
+    if(done)return;
+    done=true;
+    clearTimeout(startTimer);
     try{sessionStorage.setItem('wbzIntro','1');}catch(e){}
-    setTimeout(function(){loader.classList.add('hide');if(v)try{v.pause();}catch(e){}},delay||0);
+    loader.classList.add('hide');
+    if(v){try{v.pause();}catch(e){}}
   }
-  function classic(){finish(0);}
-  var seen=false;try{seen=sessionStorage.getItem('wbzIntro')==='1';}catch(e){}
-  var c=navigator.connection||{};
-  var skipVideo=seen||!v||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)||c.saveData||/(^|-)2g$/.test(c.effectiveType||'');
-  if(skipVideo){if(v)v.remove();classic();return;}
-  function fallback(){if(started||done)return;if(v)v.remove();classic();}
-  function onPlaying(){if(started||done)return;started=true;clearTimeout(startTimer);loader.classList.add('video-on');}
-  startTimer=setTimeout(fallback,1500);                 // video didn't start within 3s -> show the site
-  v.addEventListener('playing',onPlaying);
-  v.addEventListener('ended',function(){finish(0);});
-  if(!v.paused&&v.readyState>2)onPlaying();
-  var p=v.play();if(p&&p.catch)p.catch(fallback);       // autoplay blocked -> normal site
-  setTimeout(function(){finish(0);},2500);             // short intro cap so the page becomes visible quickly
-})();
+  function classic(){
+    if(v)v.remove();
+    finish();
+  }
+  var seen=false;
+  try{seen=sessionStorage.getItem('wbzIntro')==='1';}catch(e){}
+  var connection=navigator.connection||{};
+  var skipVideo=seen||!v||
+    (window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)||
+    connection.saveData||/(^|-)2g$/.test(connection.effectiveType||'');
+  if(skipVideo){classic();return;}
 
+  function fallback(){
+    if(started||done)return;
+    classic();
+  }
+  function onPlaying(){
+    if(started||done)return;
+    started=true;
+    clearTimeout(startTimer);
+    loader.classList.add('video-on');
+  }
+
+  // Give mobile networks enough time to fetch and start the small intro file.
+  startTimer=setTimeout(fallback,8000);
+  v.addEventListener('playing',onPlaying,{once:true});
+  v.addEventListener('ended',finish,{once:true});
+  v.addEventListener('error',fallback,{once:true});
+
+  var playPromise=v.play();
+  if(playPromise&&playPromise.catch)playPromise.catch(fallback);
+  if(!v.paused&&v.readyState>=3)onPlaying();
+})();
+ 
 // ── BACK TO TOP + WA POPUP TRIGGER ──
 window.addEventListener('scroll',()=>{
   document.getElementById('backTop').classList.toggle('show',window.scrollY>400);
